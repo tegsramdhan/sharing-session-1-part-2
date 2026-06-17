@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: var(--color-accent, #006591);
+  --color-accent-hover: color-mix(in srgb, var(--color-accent) 80%, black);
+  --color-accent-light: color-mix(in srgb, var(--color-accent) 20%, transparent);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --color-accent: #006591;
+    --background: #FCFCFC;
+    --foreground: #1A1A1A;
+    --surface: #FFFFFF;
+    --border: #E5E7EB;
+  }
+
+  html.dark {
+    --background: #0A0A0A;
+    --foreground: #F3F4F6;
+    --surface: #121212;
+    --border: #27272A;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply transition-colors duration-500 ease-in-out antialiased;
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+}
